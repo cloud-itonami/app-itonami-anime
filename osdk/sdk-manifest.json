@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-anime-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiAnime",
+  "ontologySha256": "0d8a08e705ed66e4c482f9ca38f3dc4c5055a01bfd862147b6f2057c96a7952f",
+  "ontologyMetadataSha256": "0b5824aff65f9dd875917eb5f09579e03401985375c0934081ca05bb5fb99970",
+  "sdkTreeSha256": "f3f24e39bea2c4d7f366357a48f051109c80a327debc5e5ef7d2859483050022",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "e9210f297e6f06ae6fc9c700c1dd1456ea90b7682e6b90ba78f7b35ab9c29b01"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "f4c91b38d9063106e11c97851af5663c68d823ed6f00fb925c29a171c9076ac7"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "1a1564aabf49af26a72cbff7582d08dfce978fde8d99a3753543935cb2934091"
+    },
+    {
+      "path": "sdk/ontology/actions/attachSeasonToTitle.ts",
+      "sha256": "79b67c16224e54736d512b4232ce553e26a809be77b2a12ac91fae10e6d9c638"
+    },
+    {
+      "path": "sdk/ontology/actions/logEpisodeBroadcast.ts",
+      "sha256": "e9b94f5e89dc1457b77a31dba297949b19bb0264962177f03b4b45d24b035dfc"
+    },
+    {
+      "path": "sdk/ontology/actions/registerAnimeTitle.ts",
+      "sha256": "e9534bcb99a3d4fdef18e6a0d582cc53092bb9c0b2af041b97f8face5937c432"
+    },
+    {
+      "path": "sdk/ontology/actions/submitViewerReview.ts",
+      "sha256": "05c06cfa961a5023b2800caa35ac9ee783c642d429ba97cfb60d61033ac98759"
+    },
+    {
+      "path": "sdk/ontology/actions/triggerIngestPipeline.ts",
+      "sha256": "8b9efc61e376e5784d16c6ea1a0a1da56107e41a4b7a9480b416b522bc183da8"
+    },
+    {
+      "path": "sdk/ontology/actions/updateBroadcastSchedule.ts",
+      "sha256": "15822f9ed2653f5f928ed0e9c6df17bc8fbbf7774d6387a25b538f1a5af9f516"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "a1072458be32546c4a076dd87f89d410c45231f5a80d1a9947892e9fe4bad9d4"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "db4007b94e297ac20e38bd335adbdfd3548a91ba697043c8fe239336909fc3fb"
+    },
+    {
+      "path": "sdk/ontology/objects/AnimeEpisode.ts",
+      "sha256": "eba6202b93af359902e87a69a67990d306dfb16420822b328e3135034e4727f1"
+    },
+    {
+      "path": "sdk/ontology/objects/AnimeSeason.ts",
+      "sha256": "13d1890482b3334947cc6469d3fd4638732fcd2a7b2f65d27e8ee72201822762"
+    },
+    {
+      "path": "sdk/ontology/objects/AnimeTitle.ts",
+      "sha256": "3d711f36ce3201188370bf83e3a592cff6bdfaeccef32394c297a703a6d3f30c"
+    },
+    {
+      "path": "sdk/ontology/objects/BroadcastSchedule.ts",
+      "sha256": "8188d63aa03adebffb5a2e10edabb97917f6a1acac879931087540a6d9de8888"
+    },
+    {
+      "path": "sdk/ontology/objects/IngestPipelineRun.ts",
+      "sha256": "00d8ac9e60f10298e387ea2d6abf1d58864cf31fe602cdf83e1fa8fbd836616e"
+    },
+    {
+      "path": "sdk/ontology/objects/ViewerReview.ts",
+      "sha256": "620335407cfe4934992c0f0d9f4f82ffa671a017ff6d1576621fc8954bac4e8b"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

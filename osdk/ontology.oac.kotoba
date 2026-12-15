@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-anime
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.animeregistry.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-anime")
+  (:iri-base "https://itonami.cloud/ns/anime-registry#")
+
+  (class :anime-registry/AnimeTitle
+    (:extends [:kotoba/Resource])
+    (:implements [:anime-registry/DomainGovernedArtifact])
+    (:primary-key :anime-registry/entityId)
+    (:required [:anime-registry/entityId :anime-registry/japaneseTitle :anime-registry/romanizedTitle :anime-registry/productionStudio :anime-registry/releaseYear :anime-registry/isicCode])
+    (:invariant "Every AnimeTitle must have a non-empty romanizedTitle and a valid isicCode matching the pattern ^[0-9]{4,5}$.")
+    (:meaning "Top-level classification tier for anime works; enforces that every AnimeTitle carries a valid ISIC Rev.5 code and a unique romanizedTitle."))
+
+  (class :anime-registry/AnimeSeason
+    (:extends [:kotoba/Resource])
+    (:implements [:anime-registry/DomainGovernedArtifact])
+    (:primary-key :anime-registry/entityId)
+    (:required [:anime-registry/entityId :anime-registry/seasonLabel :anime-registry/startYear :anime-registry/episodeCount :anime-registry/isActive])
+    (:invariant "An AnimeSeason's startYear must be >= the parent AnimeTitle's releaseYear, and episodeCount must be > 0.")
+    (:meaning "Intermediate tier linking titles to episodes; ensures chronological consistency and prevents orphaned seasons."))
+
+  (class :anime-registry/AnimeEpisode
+    (:extends [:kotoba/Resource])
+    (:implements [:anime-registry/DomainGovernedArtifact])
+    (:primary-key :anime-registry/entityId)
+    (:required [:anime-registry/entityId :anime-registry/episodeNumber :anime-registry/episodeTitle :anime-registry/broadcastDate :anime-registry/durationMinutes])
+    (:invariant "episodeNumber must be a positive integer <= parentSeason.episodeCount, and broadcastDate must not be null.")
+    (:meaning "Leaf tier for individual episodes; enforces sequential numbering and valid broadcast timestamps."))
+
+  (class :anime-registry/BroadcastSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:anime-registry/DomainGovernedArtifact])
+    (:primary-key :anime-registry/entityId)
+    (:required [:anime-registry/entityId :anime-registry/networkName :anime-registry/timeSlot :anime-registry/timezone :anime-registry/isRecurring])
+    (:invariant "timezone must match a valid IANA identifier pattern, and if isRecurring is true then timeSlot must be non-empty.")
+    (:meaning "Operational tier for broadcast scheduling; validates timezone strings and recurring schedule integrity."))
+
+  (class :anime-registry/ViewerReview
+    (:extends [:kotoba/Resource])
+    (:implements [:anime-registry/DomainGovernedArtifact])
+    (:primary-key :anime-registry/entityId)
+    (:required [:anime-registry/entityId :anime-registry/ratingScore :anime-registry/reviewText :anime-registry/reviewerHandle :anime-registry/isVerified])
+    (:invariant "ratingScore must be in [0.0, 10.0], and if isVerified is false then reviewerHandle must be a valid DID string.")
+    (:meaning "Community feedback tier; constrains rating range and requires reviewer identity verification for high-impact reviews."))
+
+  (class :anime-registry/IngestPipelineRun
+    (:extends [:kotoba/Resource])
+    (:implements [:anime-registry/DomainGovernedArtifact])
+    (:primary-key :anime-registry/entityId)
+    (:required [:anime-registry/entityId :anime-registry/pipelineId :anime-registry/status :anime-registry/recordsProcessed :anime-registry/startedAt :anime-registry/completedAt])
+    (:invariant "status must be one of {pending, running, completed, failed}; if status is completed then completedAt must be non-null and >= startedAt.")
+    (:meaning "Operational governance tier for ingest pipelines; tracks run lifecycle and ensures audit trail completeness."))
+
+  (relation :anime-registry/hasSeason
+    (:from :anime-registry/AnimeTitle)
+    (:to :anime-registry/AnimeSeason)
+    (:foreign-key :anime-registry/entityId))
+
+  (relation :anime-registry/hasEpisode
+    (:from :anime-registry/AnimeSeason)
+    (:to :anime-registry/AnimeEpisode)
+    (:foreign-key :anime-registry/entityId))
+
+  (relation :anime-registry/scheduledFor
+    (:from :anime-registry/AnimeEpisode)
+    (:to :anime-registry/BroadcastSchedule)
+    (:foreign-key :anime-registry/entityId))
+
+  (relation :anime-registry/reviewedAgainst
+    (:from :anime-registry/ViewerReview)
+    (:to :anime-registry/AnimeTitle)
+    (:foreign-key :anime-registry/entityId))
+
+  (relation :anime-registry/producedByPipeline
+    (:from :anime-registry/IngestPipelineRun)
+    (:to :anime-registry/AnimeTitle)
+    (:foreign-key :anime-registry/entityId))
+
+  (action :anime-registry/register-anime-title
+    (:target :anime-registry/AnimeTitle)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new AnimeTitle record on the etzhayyim substrate with required metadata fields and ISIC classification."))
+
+  (action :anime-registry/attach-season-to-title
+    (:target :anime-registry/AnimeSeason)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new AnimeSeason and link it to an existing AnimeTitle via the hasSeason link."))
+
+  (action :anime-registry/log-episode-broadcast
+    (:target :anime-registry/AnimeEpisode)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a new episode within a season, including broadcast date, duration, and episode title."))
+
+  (action :anime-registry/submit-viewer-review
+    (:target :anime-registry/ViewerReview)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a ViewerReview record linked to an AnimeTitle, capturing rating score and commentary."))
+
+  (action :anime-registry/trigger-ingest-pipeline
+    (:target :anime-registry/IngestPipelineRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate a new BPMN ingest pipeline run (ingest-anime.bpmn) to batch-import records from upstream sources."))
+
+  (action :anime-registry/update-broadcast-schedule
+    (:target :anime-registry/BroadcastSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Modify an existing BroadcastSchedule record to reflect network changes, time slot adjustments, or timezone corrections."))
+
+)
