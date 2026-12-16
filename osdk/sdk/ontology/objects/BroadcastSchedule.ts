@@ -17,23 +17,33 @@ import type {
 
 export namespace BroadcastSchedule {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRecurring'
+    | 'isConfirmed'
+    | 'lastUpdatedAt'
     | 'networkName'
-    | 'timeSlot'
-    | 'timezone'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'scheduledTime'
+    | 'timezoneOffset'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly scheduledEpisode: $SingleLinkAccessor<AnimeEpisode>;
+    readonly scheduledEpisodes: AnimeEpisode.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,9 +77,15 @@ export namespace BroadcastSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'IsRecurring'
+     *   display name: 'IsConfirmed'
      */
-    readonly isRecurring: $PropType['boolean'] | undefined;
+    readonly isConfirmed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastUpdatedAt'
+     */
+    readonly lastUpdatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +95,27 @@ export namespace BroadcastSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'TimeSlot'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly timeSlot: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Timezone'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly timezone: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ScheduledTime'
+     */
+    readonly scheduledTime: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TimezoneOffset'
+     */
+    readonly timezoneOffset: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface BroadcastSchedule extends $ObjectTypeDefinition {
     strictProps: BroadcastSchedule.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BroadcastSchedule';
-    description: 'A scheduled broadcast slot for an episode or season, including network and time zone information.';
+    description: 'A scheduled broadcast slot for an anime episode on a specific network or platform.';
     displayName: 'Broadcast Schedule';
     icon: {
       type: 'blueprint';
@@ -139,18 +167,24 @@ export interface BroadcastSchedule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      scheduledEpisode: $ObjectMetadata.Link<AnimeEpisode, false>;
+      scheduledEpisodes: $ObjectMetadata.Link<AnimeEpisode, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,9 +218,15 @@ export interface BroadcastSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRecurring'
+       *   display name: 'IsConfirmed'
        */
-      isRecurring: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastUpdatedAt'
+       */
+      lastUpdatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +236,27 @@ export interface BroadcastSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TimeSlot'
+       *   display name: 'OntologyVerificationState'
        */
-      timeSlot: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Timezone'
+       *   display name: 'RepositoryAnchorId'
        */
-      timezone: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ScheduledTime'
+       */
+      scheduledTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TimezoneOffset'
+       */
+      timezoneOffset: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

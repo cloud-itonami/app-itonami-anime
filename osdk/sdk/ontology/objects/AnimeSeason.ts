@@ -18,15 +18,19 @@ import type {
 
 export namespace AnimeSeason {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'endBroadcastDate'
     | 'entityId'
     | 'episodeCount'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'seasonLabel'
-    | 'startYear'
+    | 'startBroadcastDate'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -39,6 +43,12 @@ export namespace AnimeSeason {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
@@ -48,6 +58,12 @@ export namespace AnimeSeason {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EndBroadcastDate'
+     */
+    readonly endBroadcastDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -81,15 +97,27 @@ export namespace AnimeSeason {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'SeasonLabel'
      */
     readonly seasonLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartYear'
+     *   display name: 'StartBroadcastDate'
      */
-    readonly startYear: $PropType['integer'] | undefined;
+    readonly startBroadcastDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +160,7 @@ export interface AnimeSeason extends $ObjectTypeDefinition {
     strictProps: AnimeSeason.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AnimeSeason';
-    description: 'A seasonal broadcast or production cycle belonging to a title (例: 2013年 第1期).';
+    description: 'A seasonal run of an anime title, typically corresponding to a broadcast quarter.';
     displayName: 'Anime Season';
     icon: {
       type: 'blueprint';
@@ -141,10 +169,10 @@ export interface AnimeSeason extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       episodes: $ObjectMetadata.Link<AnimeEpisode, true>;
@@ -157,6 +185,12 @@ export interface AnimeSeason extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -166,6 +200,12 @@ export interface AnimeSeason extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EndBroadcastDate'
+       */
+      endBroadcastDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,15 +239,27 @@ export interface AnimeSeason extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'SeasonLabel'
        */
       seasonLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartYear'
+       *   display name: 'StartBroadcastDate'
        */
-      startYear: $PropertyDef<'integer', 'nullable', 'single'>;
+      startBroadcastDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

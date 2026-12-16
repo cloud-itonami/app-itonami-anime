@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-anime under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,21 +128,25 @@ export const objAnimeTitle = defineObject({
   apiName: "AnimeTitle",
   displayName: "Anime Title",
   pluralDisplayName: "Anime Titles",
-  description: "A registered anime work (作品) with core metadata such as Japanese title, romanized title, production studio, and release year.",
+  description: "A registered anime work with core metadata including title, studio, genre, and release year.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    japaneseTitle: str(),
-    romanizedTitle: str(),
-    productionStudio: str(),
+    titleRomaji: str(),
+    titleKanji: str(),
+    studioName: str(),
+    genreCategory: str(),
     releaseYear: int(),
-    isicCode: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isCurrentlyAiring: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,20 +156,24 @@ export const objAnimeSeason = defineObject({
   apiName: "AnimeSeason",
   displayName: "Anime Season",
   pluralDisplayName: "Anime Seasons",
-  description: "A seasonal broadcast or production cycle belonging to a title (例: 2013年 第1期).",
+  description: "A seasonal run of an anime title, typically corresponding to a broadcast quarter.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     seasonLabel: str(),
-    startYear: int(),
     episodeCount: int(),
+    startBroadcastDate: ts(),
+    endBroadcastDate: ts(),
     isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -131,7 +183,7 @@ export const objAnimeEpisode = defineObject({
   apiName: "AnimeEpisode",
   displayName: "Anime Episode",
   pluralDisplayName: "Anime Episodes",
-  description: "An individual episode within a season, carrying broadcast date, duration, and episode title.",
+  description: "An individual episode within an anime season, carrying broadcast and metadata details.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -139,12 +191,16 @@ export const objAnimeEpisode = defineObject({
     entityId: str(),
     episodeNumber: int(),
     episodeTitle: str(),
-    broadcastDate: ts(),
     durationMinutes: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    firstAiredAt: ts(),
+    hasSubtitles: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -154,20 +210,24 @@ export const objBroadcastSchedule = defineObject({
   apiName: "BroadcastSchedule",
   displayName: "Broadcast Schedule",
   pluralDisplayName: "Broadcast Schedules",
-  description: "A scheduled broadcast slot for an episode or season, including network and time zone information.",
+  description: "A scheduled broadcast slot for an anime episode on a specific network or platform.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     networkName: str(),
-    timeSlot: str(),
-    timezone: str(),
-    isRecurring: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    scheduledTime: ts(),
+    timezoneOffset: int(),
+    isConfirmed: bool(),
+    lastUpdatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -177,20 +237,24 @@ export const objViewerReview = defineObject({
   apiName: "ViewerReview",
   displayName: "Viewer Review",
   pluralDisplayName: "Viewer Reviews",
-  description: "A structured viewer review (視聴者レビュー) attached to a title or episode, capturing rating and commentary.",
+  description: "A viewer-submitted review or rating for an anime episode or season.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    reviewerHandle: str(),
     ratingScore: dbl(),
     reviewText: str(),
-    reviewerHandle: str(),
+    submittedAt: ts(),
     isVerified: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -200,21 +264,24 @@ export const objIngestPipelineRun = defineObject({
   apiName: "IngestPipelineRun",
   displayName: "Ingest Pipeline Run",
   pluralDisplayName: "Ingest Pipeline Runs",
-  description: "A record of a BPMN-driven ingest pipeline execution (bpmn/ingest-anime.bpmn) that populates the registry from upstream sources.",
+  description: "A record of a single execution of the anime metadata ingestion pipeline.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    pipelineId: str(),
-    status: str(),
+    pipelineVersion: str(),
     recordsProcessed: int(),
     startedAt: ts(),
     completedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isSuccessful: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -243,8 +310,8 @@ export const linkHasSeason = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkHasEpisode = defineLink({
-  apiName: "hasEpisode",
+export const linkContainsEpisode = defineLink({
+  apiName: "containsEpisode",
   one: {
     object: objAnimeSeason,
     metadata: {
@@ -266,31 +333,31 @@ export const linkHasEpisode = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkScheduledFor = defineLink({
-  apiName: "scheduledFor",
+export const linkScheduledForEpisode = defineLink({
+  apiName: "scheduledForEpisode",
   one: {
-    object: objAnimeEpisode,
+    object: objBroadcastSchedule,
     metadata: {
-      apiName: "schedules",
-      displayName: "schedules",
-      pluralDisplayName: "schedules",
+      apiName: "scheduledEpisodes",
+      displayName: "scheduledEpisodes",
+      pluralDisplayName: "scheduledEpisodes",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objBroadcastSchedule,
+    object: objAnimeEpisode,
     metadata: {
-      apiName: "scheduledEpisode",
-      displayName: "scheduledEpisode",
-      pluralDisplayName: "scheduledEpisode",
+      apiName: "scheduleRecord",
+      displayName: "scheduleRecord",
+      pluralDisplayName: "scheduleRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkReviewedAgainst = defineLink({
-  apiName: "reviewedAgainst",
+export const linkReviewedEpisode = defineLink({
+  apiName: "reviewedEpisode",
   one: {
     object: objViewerReview,
     metadata: {
@@ -301,51 +368,97 @@ export const linkReviewedAgainst = defineLink({
     },
   },
   toMany: {
-    object: objAnimeTitle,
+    object: objAnimeEpisode,
     metadata: {
-      apiName: "reviewedTitle",
-      displayName: "reviewedTitle",
-      pluralDisplayName: "reviewedTitle",
+      apiName: "reviewedEpisode",
+      displayName: "reviewedEpisode",
+      pluralDisplayName: "reviewedEpisode",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkProducedByPipeline = defineLink({
-  apiName: "producedByPipeline",
+export const linkProcessedTitle = defineLink({
+  apiName: "processedTitle",
   one: {
     object: objIngestPipelineRun,
     metadata: {
-      apiName: "ingestedTitles",
-      displayName: "ingestedTitles",
-      pluralDisplayName: "ingestedTitles",
+      apiName: "processedTitles",
+      displayName: "processedTitles",
+      pluralDisplayName: "processedTitles",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objAnimeTitle,
     metadata: {
-      apiName: "sourcePipeline",
-      displayName: "sourcePipeline",
-      pluralDisplayName: "sourcePipeline",
+      apiName: "pipelineRun",
+      displayName: "pipelineRun",
+      pluralDisplayName: "pipelineRun",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "animeRegistryToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "animeRegistryGovernedRecords",
+      displayName: "animeRegistryGovernedRecords",
+      pluralDisplayName: "animeRegistryGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAnimeTitle,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "animeRegistryToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "animeRegistryDomainItems",
+      displayName: "animeRegistryDomainItems",
+      pluralDisplayName: "animeRegistryDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAnimeTitle,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRegisterAnimeTitle = defineCreateObjectAction({
   objectType: objAnimeTitle,
   apiName: "register-anime-title",
   displayName: "Register Anime Title",
-  description: "Create a new AnimeTitle record on the etzhayyim substrate with required metadata fields and ISIC classification.",
+  description: "Creates a new AnimeTitle record with core metadata including title, studio, genre, and release year.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    japaneseTitle: reqStr(),
-    romanizedTitle: reqStr(),
-    productionStudio: reqStr(),
+    titleRomaji: reqStr(),
+    titleKanji: reqStr(),
+    studioName: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -358,13 +471,13 @@ export const actionAttachSeasonToTitle = defineCreateObjectAction({
   objectType: objAnimeSeason,
   apiName: "attach-season-to-title",
   displayName: "Attach Season to Title",
-  description: "Create a new AnimeSeason and link it to an existing AnimeTitle via the hasSeason link.",
+  description: "Creates a new AnimeSeason record and links it to an existing AnimeTitle via the hasSeason link.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     seasonLabel: reqStr(),
-    startYear: reqInt(),
     episodeCount: reqInt(),
+    startBroadcastDate: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -377,51 +490,13 @@ export const actionLogEpisodeBroadcast = defineCreateObjectAction({
   objectType: objAnimeEpisode,
   apiName: "log-episode-broadcast",
   displayName: "Log Episode Broadcast",
-  description: "Record a new episode within a season, including broadcast date, duration, and episode title.",
+  description: "Creates a new AnimeEpisode record within a season, recording broadcast metadata and first air date.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     episodeNumber: reqInt(),
     episodeTitle: reqStr(),
-    broadcastDate: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionSubmitViewerReview = defineCreateObjectAction({
-  objectType: objViewerReview,
-  apiName: "submit-viewer-review",
-  displayName: "Submit Viewer Review",
-  description: "Create a ViewerReview record linked to an AnimeTitle, capturing rating score and commentary.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    ratingScore: reqDbl(),
-    reviewText: reqStr(),
-    reviewerHandle: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionTriggerIngestPipeline = defineCreateObjectAction({
-  objectType: objIngestPipelineRun,
-  apiName: "trigger-ingest-pipeline",
-  displayName: "Trigger Ingest Pipeline",
-  description: "Initiate a new BPMN ingest pipeline run (ingest-anime.bpmn) to batch-import records from upstream sources.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    pipelineId: reqStr(),
-    status: reqStr(),
-    recordsProcessed: reqInt(),
+    durationMinutes: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -434,13 +509,51 @@ export const actionUpdateBroadcastSchedule = defineCreateObjectAction({
   objectType: objBroadcastSchedule,
   apiName: "update-broadcast-schedule",
   displayName: "Update Broadcast Schedule",
-  description: "Modify an existing BroadcastSchedule record to reflect network changes, time slot adjustments, or timezone corrections.",
+  description: "Creates or updates a BroadcastSchedule record linking an episode to a network broadcast slot.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     networkName: reqStr(),
-    timeSlot: reqStr(),
-    timezone: reqStr(),
+    scheduledTime: reqTs(),
+    timezoneOffset: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionSubmitViewerReview = defineCreateObjectAction({
+  objectType: objViewerReview,
+  apiName: "submit-viewer-review",
+  displayName: "Submit Viewer Review",
+  description: "Creates a new ViewerReview record with rating score and text, linked to a specific episode.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    reviewerHandle: reqStr(),
+    ratingScore: reqDbl(),
+    reviewText: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionTriggerIngestPipeline = defineCreateObjectAction({
+  objectType: objIngestPipelineRun,
+  apiName: "trigger-ingest-pipeline",
+  displayName: "Trigger Ingest Pipeline",
+  description: "Initiates a new IngestPipelineRun record to process anime metadata from external sources.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    pipelineVersion: reqStr(),
+    recordsProcessed: reqInt(),
+    startedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

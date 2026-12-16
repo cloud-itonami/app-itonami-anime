@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace logEpisodeBroadcast {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    broadcastDate: {
-      displayName: 'BroadcastDate';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -26,7 +26,7 @@ export namespace logEpisodeBroadcast {
     durationMinutes: {
       displayName: 'DurationMinutes';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'double';
     };
     egressPermitted: {
@@ -59,10 +59,34 @@ export namespace logEpisodeBroadcast {
       nullable: false;
       type: 'string';
     };
+    firstAiredAt: {
+      displayName: 'FirstAiredAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    hasSubtitles: {
+      displayName: 'HasSubtitles';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,14 +104,14 @@ export namespace logEpisodeBroadcast {
   };
 
   /**
-   * Record a new episode within a season, including broadcast date, duration, and episode title.
+   * Creates a new AnimeEpisode record within a season, recording broadcast metadata and first air date.
    */
   export interface Params {
-    readonly broadcastDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly durationMinutes?: ActionParam.PrimitiveType<'double'> | null;
+    readonly durationMinutes: ActionParam.PrimitiveType<'double'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,7 +123,15 @@ export namespace logEpisodeBroadcast {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly firstAiredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly hasSubtitles?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace logEpisodeBroadcast {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a new episode within a season, including broadcast date, duration, and episode title.
+     * Creates a new AnimeEpisode record within a season, recording broadcast metadata and first air date.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: logEpisodeBroadcast.Params,
@@ -124,28 +156,32 @@ export namespace logEpisodeBroadcast {
 }
 
 /**
- * Record a new episode within a season, including broadcast date, duration, and episode title.
+ * Creates a new AnimeEpisode record within a season, recording broadcast metadata and first air date.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} broadcastDate
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"double">} [durationMinutes]
+ * @param {ActionParam.PrimitiveType<"double">} durationMinutes
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"integer">} episodeNumber
  * @param {ActionParam.PrimitiveType<"string">} episodeTitle
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"timestamp">} [firstAiredAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [hasSubtitles]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface logEpisodeBroadcast extends ActionDefinition<logEpisodeBroadcast.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'logEpisodeBroadcast';
-    description: 'Record a new episode within a season, including broadcast date, duration, and episode title.';
+    description: 'Creates a new AnimeEpisode record within a season, recording broadcast metadata and first air date.';
     displayName: 'Log Episode Broadcast';
     modifiedEntities: {
       AnimeEpisode: {

@@ -2,8 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { AnimeSeason } from './AnimeSeason.js';
-import type { ViewerReview } from './ViewerReview.js';
 import type { IngestPipelineRun } from './IngestPipelineRun.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,26 +20,37 @@ import type {
 
 export namespace AnimeTitle {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'genreCategory'
     | 'governanceStatus'
-    | 'isicCode'
-    | 'japaneseTitle'
-    | 'productionStudio'
+    | 'isCurrentlyAiring'
+    | 'ontologyVerificationState'
     | 'releaseYear'
-    | 'romanizedTitle'
+    | 'repositoryAnchorId'
+    | 'studioName'
+    | 'titleKanji'
+    | 'titleRomaji'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly reviewedTitle: $SingleLinkAccessor<ViewerReview>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly pipelineRun: $SingleLinkAccessor<IngestPipelineRun>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly seasons: AnimeSeason.ObjectSet;
-    readonly sourcePipeline: $SingleLinkAccessor<IngestPipelineRun>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,27 +78,27 @@ export namespace AnimeTitle {
     /**
      *   property status: active
      *
+     *   display name: 'GenreCategory'
+     */
+    readonly genreCategory: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsicCode'
+     *   display name: 'IsCurrentlyAiring'
      */
-    readonly isicCode: $PropType['string'] | undefined;
+    readonly isCurrentlyAiring: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JapaneseTitle'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly japaneseTitle: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ProductionStudio'
-     */
-    readonly productionStudio: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,9 +108,27 @@ export namespace AnimeTitle {
     /**
      *   property status: active
      *
-     *   display name: 'RomanizedTitle'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly romanizedTitle: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StudioName'
+     */
+    readonly studioName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TitleKanji'
+     */
+    readonly titleKanji: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TitleRomaji'
+     */
+    readonly titleRomaji: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +171,7 @@ export interface AnimeTitle extends $ObjectTypeDefinition {
     strictProps: AnimeTitle.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AnimeTitle';
-    description: 'A registered anime work (作品) with core metadata such as Japanese title, romanized title, production studio, and release year.';
+    description: 'A registered anime work with core metadata including title, studio, genre, and release year.';
     displayName: 'Anime Title';
     icon: {
       type: 'blueprint';
@@ -150,20 +180,27 @@ export interface AnimeTitle extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      reviewedTitle: $ObjectMetadata.Link<ViewerReview, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      pipelineRun: $ObjectMetadata.Link<IngestPipelineRun, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       seasons: $ObjectMetadata.Link<AnimeSeason, true>;
-      sourcePipeline: $ObjectMetadata.Link<IngestPipelineRun, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,27 +228,27 @@ export interface AnimeTitle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GenreCategory'
+       */
+      genreCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsicCode'
+       *   display name: 'IsCurrentlyAiring'
        */
-      isicCode: $PropertyDef<'string', 'nullable', 'single'>;
+      isCurrentlyAiring: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JapaneseTitle'
+       *   display name: 'OntologyVerificationState'
        */
-      japaneseTitle: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ProductionStudio'
-       */
-      productionStudio: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,9 +258,27 @@ export interface AnimeTitle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RomanizedTitle'
+       *   display name: 'RepositoryAnchorId'
        */
-      romanizedTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StudioName'
+       */
+      studioName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TitleKanji'
+       */
+      titleKanji: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TitleRomaji'
+       */
+      titleRomaji: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

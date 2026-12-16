@@ -17,24 +17,33 @@ import type {
 
 export namespace IngestPipelineRun {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'pipelineId'
+    | 'isSuccessful'
+    | 'ontologyVerificationState'
+    | 'pipelineVersion'
     | 'recordsProcessed'
+    | 'repositoryAnchorId'
     | 'startedAt'
-    | 'status'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly ingestedTitles: AnimeTitle.ObjectSet;
+    readonly processedTitles: AnimeTitle.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +83,21 @@ export namespace IngestPipelineRun {
     /**
      *   property status: active
      *
-     *   display name: 'PipelineId'
+     *   display name: 'IsSuccessful'
      */
-    readonly pipelineId: $PropType['string'] | undefined;
+    readonly isSuccessful: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PipelineVersion'
+     */
+    readonly pipelineVersion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +107,15 @@ export namespace IngestPipelineRun {
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'StartedAt'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly startedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface IngestPipelineRun extends $ObjectTypeDefinition {
     strictProps: IngestPipelineRun.StrictProps;
     requiredProps: 'entityId';
     apiName: 'IngestPipelineRun';
-    description: 'A record of a BPMN-driven ingest pipeline execution (bpmn/ingest-anime.bpmn) that populates the registry from upstream sources.';
+    description: 'A record of a single execution of the anime metadata ingestion pipeline.';
     displayName: 'Ingest Pipeline Run';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,24 @@ export interface IngestPipelineRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      ingestedTitles: $ObjectMetadata.Link<AnimeTitle, true>;
+      processedTitles: $ObjectMetadata.Link<AnimeTitle, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +224,21 @@ export interface IngestPipelineRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PipelineId'
+       *   display name: 'IsSuccessful'
        */
-      pipelineId: $PropertyDef<'string', 'nullable', 'single'>;
+      isSuccessful: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PipelineVersion'
+       */
+      pipelineVersion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +248,15 @@ export interface IngestPipelineRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'StartedAt'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

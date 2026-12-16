@@ -16,7 +16,9 @@ export {
   AnimeSeason,
   AnimeTitle,
   BroadcastSchedule,
+  RepositoryAnchor,
   IngestPipelineRun,
+  SekaiShushuDomain,
   ViewerReview,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
