@@ -2,7 +2,7 @@
   "actionTypes": {
     "attach-season-to-title": {
       "apiName": "attach-season-to-title",
-      "description": "Create a new AnimeSeason and link it to an existing AnimeTitle via the hasSeason link.",
+      "description": "Creates a new AnimeSeason record and links it to an existing AnimeTitle via the hasSeason link.",
       "displayName": "Attach Season to Title",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -27,6 +36,15 @@
           "description": "",
           "displayName": "EgressPermitted",
           "required": true,
+          "typeClasses": []
+        },
+        "endBroadcastDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EndBroadcastDate",
+          "required": false,
           "typeClasses": []
         },
         "entityId": {
@@ -118,6 +136,24 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "seasonLabel": {
           "dataType": {
             "type": "string"
@@ -127,12 +163,12 @@
           "required": true,
           "typeClasses": []
         },
-        "startYear": {
+        "startBroadcastDate": {
           "dataType": {
-            "type": "integer"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "StartYear",
+          "displayName": "StartBroadcastDate",
           "required": true,
           "typeClasses": []
         },
@@ -160,7 +196,7 @@
     },
     "log-episode-broadcast": {
       "apiName": "log-episode-broadcast",
-      "description": "Record a new episode within a season, including broadcast date, duration, and episode title.",
+      "description": "Creates a new AnimeEpisode record within a season, recording broadcast metadata and first air date.",
       "displayName": "Log Episode Broadcast",
       "operations": [
         {
@@ -169,13 +205,13 @@
         }
       ],
       "parameters": {
-        "broadcastDate": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "BroadcastDate",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -193,7 +229,7 @@
           },
           "description": "",
           "displayName": "DurationMinutes",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -259,6 +295,15 @@
             }
           }
         },
+        "firstAiredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "FirstAiredAt",
+          "required": false,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -294,6 +339,33 @@
             }
           }
         },
+        "hasSubtitles": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "HasSubtitles",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -318,7 +390,7 @@
     },
     "register-anime-title": {
       "apiName": "register-anime-title",
-      "description": "Create a new AnimeTitle record on the etzhayyim substrate with required metadata fields and ISIC classification.",
+      "description": "Creates a new AnimeTitle record with core metadata including title, studio, genre, and release year.",
       "displayName": "Register Anime Title",
       "operations": [
         {
@@ -327,6 +399,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -381,6 +462,15 @@
             }
           }
         },
+        "genreCategory": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GenreCategory",
+          "required": false,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -416,31 +506,22 @@
             }
           }
         },
-        "isicCode": {
+        "isCurrentlyAiring": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "IsicCode",
+          "displayName": "IsCurrentlyAiring",
           "required": false,
           "typeClasses": []
         },
-        "japaneseTitle": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "JapaneseTitle",
-          "required": true,
-          "typeClasses": []
-        },
-        "productionStudio": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ProductionStudio",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "releaseYear": {
@@ -452,12 +533,39 @@
           "required": false,
           "typeClasses": []
         },
-        "romanizedTitle": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RomanizedTitle",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "studioName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StudioName",
+          "required": true,
+          "typeClasses": []
+        },
+        "titleKanji": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TitleKanji",
+          "required": true,
+          "typeClasses": []
+        },
+        "titleRomaji": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TitleRomaji",
           "required": true,
           "typeClasses": []
         },
@@ -485,7 +593,7 @@
     },
     "submit-viewer-review": {
       "apiName": "submit-viewer-review",
-      "description": "Create a ViewerReview record linked to an AnimeTitle, capturing rating score and commentary.",
+      "description": "Creates a new ViewerReview record with rating score and text, linked to a specific episode.",
       "displayName": "Submit Viewer Review",
       "operations": [
         {
@@ -494,6 +602,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -592,6 +709,15 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "ratingScore": {
           "dataType": {
             "type": "double"
@@ -599,6 +725,15 @@
           "description": "",
           "displayName": "RatingScore",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "reviewText": {
@@ -617,6 +752,15 @@
           "description": "",
           "displayName": "ReviewerHandle",
           "required": true,
+          "typeClasses": []
+        },
+        "submittedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SubmittedAt",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -643,7 +787,7 @@
     },
     "trigger-ingest-pipeline": {
       "apiName": "trigger-ingest-pipeline",
-      "description": "Initiate a new BPMN ingest pipeline run (ingest-anime.bpmn) to batch-import records from upstream sources.",
+      "description": "Initiates a new IngestPipelineRun record to process anime metadata from external sources.",
       "displayName": "Trigger Ingest Pipeline",
       "operations": [
         {
@@ -652,6 +796,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "completedAt": {
           "dataType": {
             "type": "timestamp"
@@ -750,12 +903,30 @@
             }
           }
         },
-        "pipelineId": {
+        "isSuccessful": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsSuccessful",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PipelineId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "pipelineVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PipelineVersion",
           "required": true,
           "typeClasses": []
         },
@@ -768,21 +939,21 @@
           "required": true,
           "typeClasses": []
         },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "startedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "StartedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "status": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Status",
           "required": true,
           "typeClasses": []
         },
@@ -810,7 +981,7 @@
     },
     "update-broadcast-schedule": {
       "apiName": "update-broadcast-schedule",
-      "description": "Modify an existing BroadcastSchedule record to reflect network changes, time slot adjustments, or timezone corrections.",
+      "description": "Creates or updates a BroadcastSchedule record linking an episode to a network broadcast slot.",
       "displayName": "Update Broadcast Schedule",
       "operations": [
         {
@@ -819,6 +990,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -908,12 +1088,21 @@
             }
           }
         },
-        "isRecurring": {
+        "isConfirmed": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsRecurring",
+          "displayName": "IsConfirmed",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastUpdatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastUpdatedAt",
           "required": false,
           "typeClasses": []
         },
@@ -926,21 +1115,39 @@
           "required": true,
           "typeClasses": []
         },
-        "timeSlot": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TimeSlot",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "scheduledTime": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ScheduledTime",
           "required": true,
           "typeClasses": []
         },
-        "timezone": {
+        "timezoneOffset": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "Timezone",
+          "displayName": "TimezoneOffset",
           "required": true,
           "typeClasses": []
         },
@@ -969,117 +1176,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-anime under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AnimeEpisode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1092,16 +1291,26 @@
           "cardinality": "ONE",
           "displayName": "parentSeason",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AnimeSeason.has-episode.AnimeEpisode",
+          "linkTypeRid": "ri.AnimeSeason.contains-episode.AnimeEpisode",
           "objectTypeApiName": "AnimeSeason",
           "status": "ACTIVE"
         },
         {
-          "apiName": "schedules",
-          "cardinality": "MANY",
-          "displayName": "schedules",
-          "linkTypeRid": "ri.AnimeEpisode.scheduled-for.BroadcastSchedule",
+          "apiName": "scheduleRecord",
+          "cardinality": "ONE",
+          "displayName": "scheduleRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.BroadcastSchedule.scheduled-for-episode.AnimeEpisode",
           "objectTypeApiName": "BroadcastSchedule",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "reviewedEpisode",
+          "cardinality": "ONE",
+          "displayName": "reviewedEpisode",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ViewerReview.reviewed-episode.AnimeEpisode",
+          "objectTypeApiName": "ViewerReview",
           "status": "ACTIVE"
         }
       ],
@@ -1109,7 +1318,7 @@
         "aliases": [],
         "apiName": "AnimeEpisode",
         "datasources": [],
-        "description": "An individual episode within a season, carrying broadcast date, duration, and episode title.",
+        "description": "An individual episode within an anime season, carrying broadcast and metadata details.",
         "displayName": "Anime Episode",
         "icon": {
           "color": "#2D72D2",
@@ -1119,12 +1328,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "broadcastDate": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "BroadcastDate",
-            "rid": "ri.AnimeEpisode.broadcastDate",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AnimeEpisode.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1215,12 +1424,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "firstAiredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "FirstAiredAt",
+            "rid": "ri.AnimeEpisode.firstAiredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.AnimeEpisode.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "hasSubtitles": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "HasSubtitles",
+            "rid": "ri.AnimeEpisode.hasSubtitles",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AnimeEpisode.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AnimeEpisode.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1261,7 +1518,7 @@
     "AnimeSeason": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1282,7 +1539,7 @@
           "apiName": "episodes",
           "cardinality": "MANY",
           "displayName": "episodes",
-          "linkTypeRid": "ri.AnimeSeason.has-episode.AnimeEpisode",
+          "linkTypeRid": "ri.AnimeSeason.contains-episode.AnimeEpisode",
           "objectTypeApiName": "AnimeEpisode",
           "status": "ACTIVE"
         }
@@ -1291,7 +1548,7 @@
         "aliases": [],
         "apiName": "AnimeSeason",
         "datasources": [],
-        "description": "A seasonal broadcast or production cycle belonging to a title (例: 2013年 第1期).",
+        "description": "A seasonal run of an anime title, typically corresponding to a broadcast quarter.",
         "displayName": "Anime Season",
         "icon": {
           "color": "#2D72D2",
@@ -1301,6 +1558,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AnimeSeason.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1319,6 +1588,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.AnimeSeason.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "endBroadcastDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EndBroadcastDate",
+            "rid": "ri.AnimeSeason.endBroadcastDate",
             "status": {
               "type": "active"
             },
@@ -1385,6 +1666,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AnimeSeason.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AnimeSeason.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "seasonLabel": {
             "dataType": {
               "type": "string"
@@ -1397,12 +1702,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "startYear": {
+          "startBroadcastDate": {
             "dataType": {
-              "type": "integer"
+              "type": "timestamp"
             },
-            "displayName": "StartYear",
-            "rid": "ri.AnimeSeason.startYear",
+            "displayName": "StartBroadcastDate",
+            "rid": "ri.AnimeSeason.startBroadcastDate",
             "status": {
               "type": "active"
             },
@@ -1443,7 +1748,7 @@
     "AnimeTitle": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1460,21 +1765,30 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "reviewedTitle",
+          "apiName": "pipelineRun",
           "cardinality": "ONE",
-          "displayName": "reviewedTitle",
+          "displayName": "pipelineRun",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ViewerReview.reviewed-against.AnimeTitle",
-          "objectTypeApiName": "ViewerReview",
+          "linkTypeRid": "ri.IngestPipelineRun.processed-title.AnimeTitle",
+          "objectTypeApiName": "IngestPipelineRun",
           "status": "ACTIVE"
         },
         {
-          "apiName": "sourcePipeline",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "sourcePipeline",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.IngestPipelineRun.produced-by-pipeline.AnimeTitle",
-          "objectTypeApiName": "IngestPipelineRun",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.anime-registry-to-repository-anchor.AnimeTitle",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.anime-registry-to-canonical-parent.AnimeTitle",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1482,7 +1796,7 @@
         "aliases": [],
         "apiName": "AnimeTitle",
         "datasources": [],
-        "description": "A registered anime work (作品) with core metadata such as Japanese title, romanized title, production studio, and release year.",
+        "description": "A registered anime work with core metadata including title, studio, genre, and release year.",
         "displayName": "Anime Title",
         "icon": {
           "color": "#2D72D2",
@@ -1492,6 +1806,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AnimeTitle.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1540,6 +1866,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "genreCategory": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GenreCategory",
+            "rid": "ri.AnimeTitle.genreCategory",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1552,36 +1890,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isicCode": {
+          "isCurrentlyAiring": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "IsicCode",
-            "rid": "ri.AnimeTitle.isicCode",
+            "displayName": "IsCurrentlyAiring",
+            "rid": "ri.AnimeTitle.isCurrentlyAiring",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "japaneseTitle": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JapaneseTitle",
-            "rid": "ri.AnimeTitle.japaneseTitle",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "productionStudio": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ProductionStudio",
-            "rid": "ri.AnimeTitle.productionStudio",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AnimeTitle.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1600,12 +1926,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "romanizedTitle": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RomanizedTitle",
-            "rid": "ri.AnimeTitle.romanizedTitle",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AnimeTitle.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "studioName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StudioName",
+            "rid": "ri.AnimeTitle.studioName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "titleKanji": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TitleKanji",
+            "rid": "ri.AnimeTitle.titleKanji",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "titleRomaji": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TitleRomaji",
+            "rid": "ri.AnimeTitle.titleRomaji",
             "status": {
               "type": "active"
             },
@@ -1646,7 +2008,7 @@
     "BroadcastSchedule": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1655,11 +2017,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "scheduledEpisode",
-          "cardinality": "ONE",
-          "displayName": "scheduledEpisode",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AnimeEpisode.scheduled-for.BroadcastSchedule",
+          "apiName": "scheduledEpisodes",
+          "cardinality": "MANY",
+          "displayName": "scheduledEpisodes",
+          "linkTypeRid": "ri.BroadcastSchedule.scheduled-for-episode.AnimeEpisode",
           "objectTypeApiName": "AnimeEpisode",
           "status": "ACTIVE"
         }
@@ -1668,7 +2029,7 @@
         "aliases": [],
         "apiName": "BroadcastSchedule",
         "datasources": [],
-        "description": "A scheduled broadcast slot for an episode or season, including network and time zone information.",
+        "description": "A scheduled broadcast slot for an anime episode on a specific network or platform.",
         "displayName": "Broadcast Schedule",
         "icon": {
           "color": "#2D72D2",
@@ -1678,6 +2039,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BroadcastSchedule.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1738,12 +2111,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isRecurring": {
+          "isConfirmed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsRecurring",
-            "rid": "ri.BroadcastSchedule.isRecurring",
+            "displayName": "IsConfirmed",
+            "rid": "ri.BroadcastSchedule.isConfirmed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastUpdatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastUpdatedAt",
+            "rid": "ri.BroadcastSchedule.lastUpdatedAt",
             "status": {
               "type": "active"
             },
@@ -1762,24 +2147,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "timeSlot": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TimeSlot",
-            "rid": "ri.BroadcastSchedule.timeSlot",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BroadcastSchedule.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "timezone": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Timezone",
-            "rid": "ri.BroadcastSchedule.timezone",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BroadcastSchedule.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "scheduledTime": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ScheduledTime",
+            "rid": "ri.BroadcastSchedule.scheduledTime",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "timezoneOffset": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TimezoneOffset",
+            "rid": "ri.BroadcastSchedule.timezoneOffset",
             "status": {
               "type": "active"
             },
@@ -1820,7 +2229,7 @@
     "IngestPipelineRun": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1829,10 +2238,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "ingestedTitles",
+          "apiName": "processedTitles",
           "cardinality": "MANY",
-          "displayName": "ingestedTitles",
-          "linkTypeRid": "ri.IngestPipelineRun.produced-by-pipeline.AnimeTitle",
+          "displayName": "processedTitles",
+          "linkTypeRid": "ri.IngestPipelineRun.processed-title.AnimeTitle",
           "objectTypeApiName": "AnimeTitle",
           "status": "ACTIVE"
         }
@@ -1841,7 +2250,7 @@
         "aliases": [],
         "apiName": "IngestPipelineRun",
         "datasources": [],
-        "description": "A record of a BPMN-driven ingest pipeline execution (bpmn/ingest-anime.bpmn) that populates the registry from upstream sources.",
+        "description": "A record of a single execution of the anime metadata ingestion pipeline.",
         "displayName": "Ingest Pipeline Run",
         "icon": {
           "color": "#2D72D2",
@@ -1851,6 +2260,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IngestPipelineRun.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "completedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1923,12 +2344,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pipelineId": {
+          "isSuccessful": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsSuccessful",
+            "rid": "ri.IngestPipelineRun.isSuccessful",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PipelineId",
-            "rid": "ri.IngestPipelineRun.pipelineId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IngestPipelineRun.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pipelineVersion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PipelineVersion",
+            "rid": "ri.IngestPipelineRun.pipelineVersion",
             "status": {
               "type": "active"
             },
@@ -1947,24 +2392,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "startedAt": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "StartedAt",
-            "rid": "ri.IngestPipelineRun.startedAt",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IngestPipelineRun.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "status": {
+          "startedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "Status",
-            "rid": "ri.IngestPipelineRun.status",
+            "displayName": "StartedAt",
+            "rid": "ri.IngestPipelineRun.startedAt",
             "status": {
               "type": "active"
             },
@@ -2005,7 +2450,7 @@
     "ViewerReview": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2017,8 +2462,8 @@
           "apiName": "reviews",
           "cardinality": "MANY",
           "displayName": "reviews",
-          "linkTypeRid": "ri.ViewerReview.reviewed-against.AnimeTitle",
-          "objectTypeApiName": "AnimeTitle",
+          "linkTypeRid": "ri.ViewerReview.reviewed-episode.AnimeEpisode",
+          "objectTypeApiName": "AnimeEpisode",
           "status": "ACTIVE"
         }
       ],
@@ -2026,7 +2471,7 @@
         "aliases": [],
         "apiName": "ViewerReview",
         "datasources": [],
-        "description": "A structured viewer review (視聴者レビュー) attached to a title or episode, capturing rating and commentary.",
+        "description": "A viewer-submitted review or rating for an anime episode or season.",
         "displayName": "Viewer Review",
         "icon": {
           "color": "#2D72D2",
@@ -2036,6 +2481,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ViewerReview.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2108,12 +2565,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ViewerReview.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "ratingScore": {
             "dataType": {
               "type": "double"
             },
             "displayName": "RatingScore",
             "rid": "ri.ViewerReview.ratingScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ViewerReview.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2138,6 +2619,18 @@
             },
             "displayName": "ReviewerHandle",
             "rid": "ri.ViewerReview.reviewerHandle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "submittedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SubmittedAt",
+            "rid": "ri.ViewerReview.submittedAt",
             "status": {
               "type": "active"
             },
@@ -2174,54 +2667,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "animeRegistryGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "animeRegistryGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.anime-registry-to-repository-anchor.AnimeTitle",
+          "objectTypeApiName": "AnimeTitle",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "animeRegistryDomainItems",
+          "cardinality": "MANY",
+          "displayName": "animeRegistryDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.anime-registry-to-canonical-parent.AnimeTitle",
+          "objectTypeApiName": "AnimeTitle",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiAnime",
-    "description": "Ontology for structured anime metadata — titles, seasons, episodes, broadcast schedules, and viewer reviews — registered on the etzhayyim substrate as PDS-hosted structured records.",
-    "displayName": "Anime Title Registry Ontology",
+    "description": "Ontology for registering anime titles, seasons, episodes, broadcast schedules, and viewer reviews on the etzhayyim substrate.",
+    "displayName": "Anime Title Registry",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-anime-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

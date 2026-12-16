@@ -3,6 +3,7 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { AnimeSeason } from './AnimeSeason.js';
 import type { BroadcastSchedule } from './BroadcastSchedule.js';
+import type { ViewerReview } from './ViewerReview.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,7 +19,7 @@ import type {
 
 export namespace AnimeEpisode {
   export type PropertyKeys =
-    | 'broadcastDate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'durationMinutes'
     | 'egressPermitted'
@@ -26,22 +27,27 @@ export namespace AnimeEpisode {
     | 'episodeNumber'
     | 'episodeTitle'
     | 'executionMode'
+    | 'firstAiredAt'
     | 'governanceStatus'
+    | 'hasSubtitles'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly parentSeason: $SingleLinkAccessor<AnimeSeason>;
-    readonly schedules: BroadcastSchedule.ObjectSet;
+    readonly reviewedEpisode: $SingleLinkAccessor<ViewerReview>;
+    readonly scheduleRecord: $SingleLinkAccessor<BroadcastSchedule>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BroadcastDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly broadcastDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +93,33 @@ export namespace AnimeEpisode {
     /**
      *   property status: active
      *
+     *   display name: 'FirstAiredAt'
+     */
+    readonly firstAiredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'HasSubtitles'
+     */
+    readonly hasSubtitles: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +162,7 @@ export interface AnimeEpisode extends $ObjectTypeDefinition {
     strictProps: AnimeEpisode.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AnimeEpisode';
-    description: 'An individual episode within a season, carrying broadcast date, duration, and episode title.';
+    description: 'An individual episode within an anime season, carrying broadcast and metadata details.';
     displayName: 'Anime Episode';
     icon: {
       type: 'blueprint';
@@ -141,14 +171,15 @@ export interface AnimeEpisode extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       parentSeason: $ObjectMetadata.Link<AnimeSeason, false>;
-      schedules: $ObjectMetadata.Link<BroadcastSchedule, true>;
+      reviewedEpisode: $ObjectMetadata.Link<ViewerReview, false>;
+      scheduleRecord: $ObjectMetadata.Link<BroadcastSchedule, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,9 +188,9 @@ export interface AnimeEpisode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BroadcastDate'
+       *   display name: 'CanonicalTargetId'
        */
-      broadcastDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,9 +236,33 @@ export interface AnimeEpisode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FirstAiredAt'
+       */
+      firstAiredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'HasSubtitles'
+       */
+      hasSubtitles: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

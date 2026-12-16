@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace attachSeasonToTitle {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace attachSeasonToTitle {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    endBroadcastDate: {
+      displayName: 'EndBroadcastDate';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     entityId: {
       displayName: 'EntityId';
@@ -53,17 +65,29 @@ export namespace attachSeasonToTitle {
       nullable: true;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     seasonLabel: {
       displayName: 'SeasonLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    startYear: {
-      displayName: 'StartYear';
+    startBroadcastDate: {
+      displayName: 'StartBroadcastDate';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,12 +104,16 @@ export namespace attachSeasonToTitle {
   };
 
   /**
-   * Create a new AnimeSeason and link it to an existing AnimeTitle via the hasSeason link.
+   * Creates a new AnimeSeason record and links it to an existing AnimeTitle via the hasSeason link.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly endBroadcastDate?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -97,9 +125,13 @@ export namespace attachSeasonToTitle {
 
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly seasonLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly startYear: ActionParam.PrimitiveType<'integer'>;
+    readonly startBroadcastDate: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace attachSeasonToTitle {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a new AnimeSeason and link it to an existing AnimeTitle via the hasSeason link.
+     * Creates a new AnimeSeason record and links it to an existing AnimeTitle via the hasSeason link.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: attachSeasonToTitle.Params,
@@ -124,28 +156,32 @@ export namespace attachSeasonToTitle {
 }
 
 /**
- * Create a new AnimeSeason and link it to an existing AnimeTitle via the hasSeason link.
+ * Creates a new AnimeSeason record and links it to an existing AnimeTitle via the hasSeason link.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"timestamp">} [endBroadcastDate]
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"integer">} episodeCount
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} seasonLabel
- * @param {ActionParam.PrimitiveType<"integer">} startYear
+ * @param {ActionParam.PrimitiveType<"timestamp">} startBroadcastDate
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface attachSeasonToTitle extends ActionDefinition<attachSeasonToTitle.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'attachSeasonToTitle';
-    description: 'Create a new AnimeSeason and link it to an existing AnimeTitle via the hasSeason link.';
+    description: 'Creates a new AnimeSeason record and links it to an existing AnimeTitle via the hasSeason link.';
     displayName: 'Attach Season to Title';
     modifiedEntities: {
       AnimeSeason: {

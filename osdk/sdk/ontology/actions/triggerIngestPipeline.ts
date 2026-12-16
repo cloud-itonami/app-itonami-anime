@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace triggerIngestPipeline {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     completedAt: {
       displayName: 'CompletedAt';
       multiplicity: false;
@@ -47,8 +53,20 @@ export namespace triggerIngestPipeline {
       nullable: false;
       type: 'string';
     };
-    pipelineId: {
-      displayName: 'PipelineId';
+    isSuccessful: {
+      displayName: 'IsSuccessful';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    pipelineVersion: {
+      displayName: 'PipelineVersion';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,17 +77,17 @@ export namespace triggerIngestPipeline {
       nullable: false;
       type: 'integer';
     };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     startedAt: {
       displayName: 'StartedAt';
       multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    status: {
-      displayName: 'Status';
-      multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +104,11 @@ export namespace triggerIngestPipeline {
   };
 
   /**
-   * Initiate a new BPMN ingest pipeline run (ingest-anime.bpmn) to batch-import records from upstream sources.
+   * Initiates a new IngestPipelineRun record to process anime metadata from external sources.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -101,13 +121,17 @@ export namespace triggerIngestPipeline {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly pipelineId: ActionParam.PrimitiveType<'string'>;
+    readonly isSuccessful?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly pipelineVersion: ActionParam.PrimitiveType<'string'>;
 
     readonly recordsProcessed: ActionParam.PrimitiveType<'integer'>;
 
-    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly status: ActionParam.PrimitiveType<'string'>;
+    readonly startedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace triggerIngestPipeline {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiate a new BPMN ingest pipeline run (ingest-anime.bpmn) to batch-import records from upstream sources.
+     * Initiates a new IngestPipelineRun record to process anime metadata from external sources.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: triggerIngestPipeline.Params,
@@ -132,29 +156,32 @@ export namespace triggerIngestPipeline {
 }
 
 /**
- * Initiate a new BPMN ingest pipeline run (ingest-anime.bpmn) to batch-import records from upstream sources.
+ * Initiates a new IngestPipelineRun record to process anime metadata from external sources.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} pipelineId
+ * @param {ActionParam.PrimitiveType<"boolean">} [isSuccessful]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} pipelineVersion
  * @param {ActionParam.PrimitiveType<"integer">} recordsProcessed
- * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
- * @param {ActionParam.PrimitiveType<"string">} status
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} startedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface triggerIngestPipeline extends ActionDefinition<triggerIngestPipeline.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'triggerIngestPipeline';
-    description: 'Initiate a new BPMN ingest pipeline run (ingest-anime.bpmn) to batch-import records from upstream sources.';
+    description: 'Initiates a new IngestPipelineRun record to process anime metadata from external sources.';
     displayName: 'Trigger Ingest Pipeline';
     modifiedEntities: {
       IngestPipelineRun: {

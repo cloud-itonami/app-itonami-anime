@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerAnimeTitle {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,28 +41,28 @@ export namespace registerAnimeTitle {
       nullable: false;
       type: 'string';
     };
+    genreCategory: {
+      displayName: 'GenreCategory';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isicCode: {
-      displayName: 'IsicCode';
+    isCurrentlyAiring: {
+      displayName: 'IsCurrentlyAiring';
       multiplicity: false;
       nullable: true;
-      type: 'string';
+      type: 'boolean';
     };
-    japaneseTitle: {
-      displayName: 'JapaneseTitle';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    productionStudio: {
-      displayName: 'ProductionStudio';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     releaseYear: {
@@ -65,8 +71,26 @@ export namespace registerAnimeTitle {
       nullable: true;
       type: 'integer';
     };
-    romanizedTitle: {
-      displayName: 'RomanizedTitle';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    studioName: {
+      displayName: 'StudioName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    titleKanji: {
+      displayName: 'TitleKanji';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    titleRomaji: {
+      displayName: 'TitleRomaji';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,9 +110,11 @@ export namespace registerAnimeTitle {
   };
 
   /**
-   * Create a new AnimeTitle record on the etzhayyim substrate with required metadata fields and ISIC classification.
+   * Creates a new AnimeTitle record with core metadata including title, studio, genre, and release year.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -97,17 +123,23 @@ export namespace registerAnimeTitle {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly genreCategory?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isicCode?: ActionParam.PrimitiveType<'string'> | null;
+    readonly isCurrentlyAiring?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly japaneseTitle: ActionParam.PrimitiveType<'string'>;
-
-    readonly productionStudio: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly releaseYear?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly romanizedTitle: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly studioName: ActionParam.PrimitiveType<'string'>;
+
+    readonly titleKanji: ActionParam.PrimitiveType<'string'>;
+
+    readonly titleRomaji: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace registerAnimeTitle {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a new AnimeTitle record on the etzhayyim substrate with required metadata fields and ISIC classification.
+     * Creates a new AnimeTitle record with core metadata including title, studio, genre, and release year.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerAnimeTitle.Params,
@@ -132,29 +164,33 @@ export namespace registerAnimeTitle {
 }
 
 /**
- * Create a new AnimeTitle record on the etzhayyim substrate with required metadata fields and ISIC classification.
+ * Creates a new AnimeTitle record with core metadata including title, studio, genre, and release year.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} [genreCategory]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [isicCode]
- * @param {ActionParam.PrimitiveType<"string">} japaneseTitle
- * @param {ActionParam.PrimitiveType<"string">} productionStudio
+ * @param {ActionParam.PrimitiveType<"boolean">} [isCurrentlyAiring]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"integer">} [releaseYear]
- * @param {ActionParam.PrimitiveType<"string">} romanizedTitle
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} studioName
+ * @param {ActionParam.PrimitiveType<"string">} titleKanji
+ * @param {ActionParam.PrimitiveType<"string">} titleRomaji
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerAnimeTitle extends ActionDefinition<registerAnimeTitle.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerAnimeTitle';
-    description: 'Create a new AnimeTitle record on the etzhayyim substrate with required metadata fields and ISIC classification.';
+    description: 'Creates a new AnimeTitle record with core metadata including title, studio, genre, and release year.';
     displayName: 'Register Anime Title';
     modifiedEntities: {
       AnimeTitle: {
